@@ -46,6 +46,9 @@ export async function reportarErrorInesperado(
     error instanceof Error ? error.message : String(error);
   const errorSanitizado = new Error(redactarCorreos(mensajeOriginal));
   errorSanitizado.name = error instanceof Error ? error.name : "Error";
+  if (error instanceof Error && error.stack) {
+    errorSanitizado.stack = redactarCorreos(error.stack);
+  }
 
   try {
     Sentry.captureException(errorSanitizado, {

@@ -19,14 +19,26 @@ export async function listarUsuarios(
   return repo.listarActivos();
 }
 
+const CAMPOS_ORDENABLES = [
+  "nombre",
+  "correo",
+  "pais",
+  "creado_en",
+] as const;
+
+type CampoOrdenable = (typeof CAMPOS_ORDENABLES)[number];
+
+function esCampoOrdenable(campo: string): campo is CampoOrdenable {
+  return (CAMPOS_ORDENABLES as readonly string[]).includes(campo);
+}
+
 export function ordenarUsuarios(
   usuarios: Usuario[],
   campo: string,
 ): Usuario[] {
+  const clave: CampoOrdenable = esCampoOrdenable(campo) ? campo : "creado_en";
   return [...usuarios].sort((a, b) =>
-    (a[campo as keyof Usuario] as string).localeCompare(
-      b[campo as keyof Usuario] as string,
-    ),
+    String(a[clave]).localeCompare(String(b[clave])),
   );
 }
 
