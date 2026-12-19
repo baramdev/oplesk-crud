@@ -82,6 +82,19 @@ describe("API /api/users", () => {
     );
   });
 
+  it("GET /api/users ignora un campo de orden desconocido", async () => {
+    repo.agregar({ correo: "zoe@ejemplo.test", nombre: "Zoe" });
+    repo.agregar({ correo: "ana@ejemplo.test", nombre: "Ana" });
+
+    const respuesta = await listarUsuarios(
+      peticion("GET", "/api/users?orden=apellido"),
+    );
+
+    expect(respuesta.status).toBe(200);
+    const usuarios = (await respuesta.json()) as Usuario[];
+    expect(usuarios).toHaveLength(2);
+  });
+
   it("POST /api/users responde 201 y crea el usuario normalizado", async () => {
     const respuesta = await crearUsuario(
       peticion("POST", "/api/users", {
