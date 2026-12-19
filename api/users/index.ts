@@ -1,11 +1,12 @@
 import { obtenerRepositorioUsuarios } from "../../src/repositorios/contenedor.js";
 import { leerCuerpoJson, manejarError, respuestaJson } from "../../src/usuarios/http.js";
-import { crearUsuario, listarUsuarios } from "../../src/usuarios/servicio.js";
+import { crearUsuario, listarUsuarios, ordenarUsuarios } from "../../src/usuarios/servicio.js";
 
-export async function GET(_request: Request): Promise<Response> {
+export async function GET(request: Request): Promise<Response> {
   try {
     const usuarios = await listarUsuarios(obtenerRepositorioUsuarios());
-    return respuestaJson(usuarios, 200);
+    const orden = new URL(request.url).searchParams.get("orden");
+    return respuestaJson(orden ? ordenarUsuarios(usuarios, orden) : usuarios, 200);
   } catch (error) {
     return manejarError(error, { metodo: "GET", ruta: "/api/users" });
   }
