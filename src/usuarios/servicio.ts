@@ -19,6 +19,17 @@ export async function listarUsuarios(
   return repo.listarActivos();
 }
 
+export function ordenarUsuarios(
+  usuarios: Usuario[],
+  campo: string,
+): Usuario[] {
+  return [...usuarios].sort((a, b) =>
+    (a[campo as keyof Usuario] as string).localeCompare(
+      b[campo as keyof Usuario] as string,
+    ),
+  );
+}
+
 export async function obtenerUsuario(
   repo: UsuariosRepository,
   id: string,
