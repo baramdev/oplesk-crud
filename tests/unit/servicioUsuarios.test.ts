@@ -7,6 +7,7 @@ import {
   eliminarUsuario,
   listarUsuarios,
   obtenerUsuario,
+  ordenarUsuarios,
 } from "../../src/usuarios/servicio";
 import {
   crearRepositorioEnMemoria,
@@ -161,5 +162,19 @@ describe("servicio de usuarios", () => {
     await expect(eliminarUsuario(repo, usuario.id)).rejects.toBeInstanceOf(
       ErrorNoEncontrado,
     );
+  });
+
+  it("ordena por un campo permitido y usa creado_en si el campo no existe", () => {
+    const usuarios = [
+      repo.agregar({ correo: "zoe@ejemplo.test", nombre: "Zoe" }),
+      repo.agregar({ correo: "ana@ejemplo.test", nombre: "Ana" }),
+    ];
+
+    expect(
+      ordenarUsuarios(usuarios, "nombre").map((usuario) => usuario.nombre),
+    ).toEqual(["Ana", "Zoe"]);
+
+    expect(ordenarUsuarios(usuarios, "apellido")).toHaveLength(2);
+    expect(usuarios.map((usuario) => usuario.nombre)).toEqual(["Zoe", "Ana"]);
   });
 });

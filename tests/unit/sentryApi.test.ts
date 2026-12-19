@@ -140,4 +140,34 @@ describe("Sentry en /api", () => {
     });
     expect(sentry.flush).toHaveBeenCalledWith(2000);
   });
+
+  it("conserva el stack original y redacta los correos que contenga", async () => {
+    delete process.env.SENTRY_DSN;
+    const { reportarErrorInesperado } = await import(
+      "../../src/lib/sentry"
+    );
+
+    function lanzarFallo(): never {
+      throw new Error(`fallo interno con ${CORREO_FALSO}`);
+    }
+
+    let capturado: unknown;
+    try {
+      lanzarFallo();
+    } catch (error) {
+      capturado = error;
+    }
+
+    await reportarErrorInesperado(capturado, {
+      metodo: "GET",
+      ruta: "/api/users",
+    });
+
+    const [errorReportado] = sentry.captureException.mock.calls[0] as [
+      Error,
+      unknown,
+    ];
+    expect(errorReportado.stack).toContain("lanzarFallo");
+    expect(errorReportado.stack).not.toContain(CORREO_FALSO);
+  });
 });
