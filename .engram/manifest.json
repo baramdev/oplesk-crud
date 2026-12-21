@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "chunks": [
+    {
+      "id": "bd460c02",
+      "created_by": "BaramDev",
+      "created_at": "2026-12-21T21:17:28.5847427Z",
+      "sessions": 5,
+      "memories": 13,
+      "prompts": 0
+    },
+    {
+      "id": "9fd225a6",
+      "created_by": "BaramDev",
+      "created_at": "2026-12-21T21:17:45.7109757Z",
+      "sessions": 1,
+      "memories": 1,
+      "prompts": 0
+    }
+  ]
+}
