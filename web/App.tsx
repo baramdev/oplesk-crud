@@ -92,7 +92,7 @@ export default function App() {
 
   async function manejarEliminar(usuario: Usuario): Promise<void> {
     const confirmado = window.confirm(
-      `¿Eliminar a ${usuario.nombre}? El registro quedará oculto.`,
+      `¿Dar de baja a ${usuario.nombre}? La ficha deja de aparecer en el padrón, pero no se borra.`,
     );
     if (!confirmado) {
       return;
@@ -119,51 +119,74 @@ export default function App() {
     }
   }
 
+  const totalActivos = usuarios.filter(
+    (usuario) => usuario.estatus === "activo",
+  ).length;
+  const totalBajas = usuarios.length - totalActivos;
+
   return (
     <div className="pagina">
       <header className="cabecera">
         <div>
-          <h1>CRUD de usuarios</h1>
-          <p>
-            Alta, edición y eliminación lógica. Los usuarios no activos siguen
-            apareciendo en el listado.
+          <h1>Registro de usuarios</h1>
+          <p className="entradilla">
+            Altas, cambios y bajas. Una baja no borra la ficha: la guarda y la
+            retira del padrón.
+          </p>
+          <p className={errorLista ? "conexion conexion-caida" : "conexion"}>
+            <span className="conexion-luz" aria-hidden="true" />
+            {cargando ? "Conectando" : errorLista ? "Sin conexión" : "En línea"}
           </p>
         </div>
-        <button
-          className="boton secundario"
-          type="button"
-          onClick={() => void cargarUsuarios()}
-          disabled={cargando}
-        >
-          Recargar
-        </button>
+        <div className="resumen">
+          <p className="contador">
+            <span className="cifra">{totalActivos}</span>
+            {totalActivos === 1 ? "activo" : "activos"}
+          </p>
+          <p className="contador">
+            <span className="cifra">{totalBajas}</span>
+            {totalBajas === 1 ? "no activo" : "no activos"}
+          </p>
+          <button
+            className="boton secundario"
+            type="button"
+            onClick={() => void cargarUsuarios()}
+            disabled={cargando}
+          >
+            Actualizar
+          </button>
+        </div>
       </header>
 
       <main className="contenido">
-        <FormularioUsuario
-          usuarioEditando={usuarioEditando}
-          guardando={guardando}
-          error={errorFormulario}
-          onGuardar={manejarGuardar}
-          onCancelarEdicion={() => {
-            setUsuarioEditando(null);
-            setErrorFormulario(null);
-          }}
-        />
+        <div className="columna-ficha">
+          <FormularioUsuario
+            usuarioEditando={usuarioEditando}
+            guardando={guardando}
+            error={errorFormulario}
+            onGuardar={manejarGuardar}
+            onCancelarEdicion={() => {
+              setUsuarioEditando(null);
+              setErrorFormulario(null);
+            }}
+          />
+        </div>
 
-        {errorLista ? (
-          <p className="alerta" role="alert">
-            {errorLista}
-          </p>
-        ) : null}
+        <div className="columna-padron">
+          {errorLista ? (
+            <p className="alerta" role="alert">
+              {errorLista}
+            </p>
+          ) : null}
 
-        <ListaUsuarios
-          usuarios={usuarios}
-          cargando={cargando}
-          eliminandoId={eliminandoId}
-          onEditar={manejarEditar}
-          onEliminar={(usuario) => void manejarEliminar(usuario)}
-        />
+          <ListaUsuarios
+            usuarios={usuarios}
+            cargando={cargando}
+            eliminandoId={eliminandoId}
+            onEditar={manejarEditar}
+            onEliminar={(usuario) => void manejarEliminar(usuario)}
+          />
+        </div>
       </main>
     </div>
   );
