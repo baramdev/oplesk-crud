@@ -56,9 +56,12 @@ export function FormularioUsuario({
   }
 
   return (
-    <section className="tarjeta" aria-labelledby="titulo-formulario">
+    <section
+      className={usuarioEditando ? "tarjeta ficha editando" : "tarjeta ficha"}
+      aria-labelledby="titulo-formulario"
+    >
       <h2 id="titulo-formulario">
-        {usuarioEditando ? "Editar usuario" : "Nuevo usuario"}
+        {usuarioEditando ? "Editando ficha" : "Nueva ficha"}
       </h2>
       <form className="formulario" onSubmit={(evento) => void enviar(evento)}>
         <label htmlFor="correo">
@@ -69,7 +72,7 @@ export function FormularioUsuario({
             type="email"
             required
             autoComplete="off"
-            placeholder="persona@ejemplo.test"
+            placeholder="nombre@dominio.com"
             value={datos.correo}
             disabled={guardando}
             onChange={(evento) =>
@@ -86,6 +89,7 @@ export function FormularioUsuario({
             type="text"
             required
             autoComplete="off"
+            placeholder="Nombre y apellidos"
             value={datos.nombre}
             disabled={guardando}
             onChange={(evento) =>
@@ -102,6 +106,7 @@ export function FormularioUsuario({
             type="text"
             required
             autoComplete="off"
+            placeholder="Colombia"
             value={datos.pais}
             disabled={guardando}
             onChange={(evento) => actualizarCampo("pais", evento.target.value)}
@@ -109,7 +114,7 @@ export function FormularioUsuario({
         </label>
 
         <label htmlFor="estatus">
-          Estatus
+          Estado
           <select
             id="estatus"
             name="estatus"
@@ -139,7 +144,7 @@ export function FormularioUsuario({
               ? "Guardando…"
               : usuarioEditando
                 ? "Guardar cambios"
-                : "Crear usuario"}
+                : "Añadir al padrón"}
           </button>
           {usuarioEditando ? (
             <button
@@ -148,7 +153,7 @@ export function FormularioUsuario({
               disabled={guardando}
               onClick={onCancelarEdicion}
             >
-              Cancelar edición
+              Descartar cambios
             </button>
           ) : null}
         </div>

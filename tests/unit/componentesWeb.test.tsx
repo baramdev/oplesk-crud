@@ -37,14 +37,14 @@ describe("componentes web", () => {
       />,
     );
 
-    expect(html).toContain("Nuevo usuario");
-    expect(html).toContain("Crear usuario");
+    expect(html).toContain("Nueva ficha");
+    expect(html).toContain("Añadir al padrón");
     expect(html).toContain('id="correo"');
     expect(html).toContain('id="nombre"');
     expect(html).toContain('id="pais"');
     expect(html).toContain('id="estatus"');
     expect(html).toContain("El correo ya está registrado");
-    expect(html).not.toContain("Cancelar edición");
+    expect(html).not.toContain("Descartar cambios");
   });
 
   it("muestra el formulario de edición con opción de cancelar", () => {
@@ -58,9 +58,9 @@ describe("componentes web", () => {
       />,
     );
 
-    expect(html).toContain("Editar usuario");
+    expect(html).toContain("Editando ficha");
     expect(html).toContain("Guardar cambios");
-    expect(html).toContain("Cancelar edición");
+    expect(html).toContain("Descartar cambios");
   });
 
   it("muestra estados de carga, listado vacío y usuarios con estatus", () => {
@@ -73,7 +73,7 @@ describe("componentes web", () => {
         onEliminar={vi.fn()}
       />,
     );
-    expect(cargando).toContain("Cargando usuarios…");
+    expect(cargando).toContain("Leyendo el padrón…");
 
     const vacio = renderToStaticMarkup(
       <ListaUsuarios
@@ -84,7 +84,7 @@ describe("componentes web", () => {
         onEliminar={vi.fn()}
       />,
     );
-    expect(vacio).toContain("No hay usuarios registrados");
+    expect(vacio).toContain("El padrón está vacío");
 
     const listado = renderToStaticMarkup(
       <ListaUsuarios
@@ -100,14 +100,15 @@ describe("componentes web", () => {
     expect(listado).toContain("Activo");
     expect(listado).toContain("No activo");
     expect(listado).toContain("Editar");
-    expect(listado).toContain("Eliminando…");
+    expect(listado).toContain("Dando de baja…");
+    expect(listado).toContain("sello");
   });
 
   it("renderiza la aplicación con cabecera, formulario y estado de carga", () => {
     const html = renderToStaticMarkup(<App />);
 
-    expect(html).toContain("CRUD de usuarios");
-    expect(html).toContain("Nuevo usuario");
-    expect(html).toContain("Cargando usuarios…");
+    expect(html).toContain("Registro de usuarios");
+    expect(html).toContain("Nueva ficha");
+    expect(html).toContain("Leyendo el padrón…");
   });
 });
