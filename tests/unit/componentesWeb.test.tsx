@@ -110,5 +110,6 @@ describe("componentes web", () => {
     expect(html).toContain("Registro de usuarios");
     expect(html).toContain("Nueva ficha");
     expect(html).toContain("Leyendo el padrón…");
+    expect(html).toContain("Conectando");
   });
 });

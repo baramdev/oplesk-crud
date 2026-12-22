@@ -133,6 +133,10 @@ export default function App() {
             Altas, cambios y bajas. Una baja no borra la ficha: la guarda y la
             retira del padrón.
           </p>
+          <p className={errorLista ? "conexion conexion-caida" : "conexion"}>
+            <span className="conexion-luz" aria-hidden="true" />
+            {cargando ? "Conectando" : errorLista ? "Sin conexión" : "En línea"}
+          </p>
         </div>
         <div className="resumen">
           <p className="contador">
